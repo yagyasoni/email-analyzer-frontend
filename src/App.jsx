@@ -10,7 +10,7 @@ function App() {
 
   const generateSubject = async () => {
     try {
-      const response = await axios.get("http://localhost:3001/email/generate-subject");
+      const response = await axios.get("https://email-analyzer-backend-hdn1.onrender.com/email/generate-subject");
       setSubject(response.data.subject);
       setEmail(response.data.email);
       setError("");
@@ -21,7 +21,7 @@ function App() {
 
   const processEmail = async () => {
     try {
-      const response = await axios.post("http://localhost:3001/email/process", { subject });
+      const response = await axios.post("https://email-analyzer-backend-hdn1.onrender.com/email/process", { subject });
       setResult(response.data);
       setError("");
     } catch (err) {
@@ -34,7 +34,7 @@ function App() {
 
   const getLatest = async () => {
     try {
-      const response = await axios.get("http://localhost:3001/email/latest");
+      const response = await axios.get("https://email-analyzer-backend-hdn1.onrender.com/email/latest");
       setResult(response.data);
       setError("");
     } catch (err) {
